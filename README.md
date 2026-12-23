@@ -13,7 +13,41 @@ Minden a böngészőben történik, a fájlok nem kerülnek fel sehova. Telepít
 3. **Hét, Terv, Összesítés:** itt látszik, hogyan állsz a tervhez képest. Egy napra koppintva a terv módosítható; az eredeti megmarad.
 4. **Beállítások → Mentés fájlba:** az adatok csak az adott eszközön vannak meg, ezért időnként érdemes menteni. Másik eszközre is így vihetők át.
 
-iPhone-on a telepített app (Safari → Megosztás → **Főképernyőhöz adás**) külön tárolja az adatokat, ezért előbb telepítsd, és utána tölts fel edzést.
+## Telepítés
+
+Az alkalmazás telepítés nélkül is használható a fenti címen, böngészőből. Telepítve saját ikonnal indul, és az első megnyitás után internet nélkül is működik. Minden a készüléken történik, semmi nem kerül fel sehova.
+
+iPhone-on, iPaden és a Mac Dockjában a telepített app a Safaritól külön tárolja az adatokat, ezért előbb telepítsd, és utána tölts fel edzést. Ha már van feltöltött edzésed a böngészőben, a **Beállítások → Mentés fájlba**, majd a telepített appban a **Visszatöltés** gombbal viheted át.
+
+### iPhone / iPad
+
+1. Nyisd meg a címet **Safariban** (iPhone-on csak Safariból lehet a kezdőképernyőre tenni).
+2. Koppints a **Megosztás** gombra (négyzet felfelé mutató nyíllal).
+3. Válaszd a **Főképernyőhöz adás** pontot, majd a **Hozzáadás** gombot.
+4. Nyisd meg egyszer az ikonról internetkapcsolattal; utána offline is indul.
+
+Használat: az **Edzés feltöltése (FIT)** gombbal a **Fájlok** appból választod ki a Strava-exportot. A mentésfájlt a megosztás menüből a **Mentés a Fájlokba** ponttal teheted el.
+
+### Android
+
+1. Nyisd meg a címet **Chrome-ban**.
+2. Ha alul megjelenik az **Alkalmazás telepítése** sáv, koppints rá. Ha nem, a jobb felső **⋮** menüben válaszd az **Alkalmazás telepítése** pontot (régebbi Chrome-ban: **Hozzáadás a kezdőképernyőhöz**).
+3. Erősítsd meg a **Telepítés** gombbal. Az app az alkalmazások közé és a kezdőképernyőre kerül.
+
+Samsung Internet böngészőben: menü (☰) → **Oldal hozzáadása** → **Kezdőképernyő**.
+
+Használat: a FIT-fájlt a **Letöltések** mappából választhatod ki; a mentésfájl is oda kerül.
+
+### Mac / Windows
+
+- **Chrome vagy Edge:** a címsor jobb szélén megjelenő telepítés ikon (monitor lefelé mutató nyíllal), vagy menü → **Mentés és megosztás** / **Alkalmazások** → **Telepítés**.
+- **Safari (macOS Sonoma vagy újabb):** **Fájl** menü → **Hozzáadás a Dockhoz**.
+
+A telepített app saját ablakban indul, böngészősáv nélkül. A FIT-fájlt a gombbal vagy fogd-és-vidd módszerrel adhatod meg.
+
+### Frissítés
+
+Új verzió a `main` ágra feltöltés után néhány perccel kikerül; a telepített app a következő, internettel történő megnyitáskor magától frissül.
 
 ## Hogyan hasonlít össze?
 
