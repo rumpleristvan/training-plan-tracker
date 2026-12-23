@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Training Plan Tracker</title>
+<meta name="description" content="Edzésterv (Hal Higdon – Novice 1 maraton) és tényleges edzések összevetése FIT-fájlokból, hetente és összesen. Helyben, a böngészőben fut.">
+<meta name="theme-color" content="#4a2f9e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plan Tracker">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Training Plan Tracker</h1>
+        <p class="plan-name" id="plan-name"></p>
+        <p class="where" id="where"></p>
+      </div>
+      <label class="up">Edzés feltöltése (FIT)<input type="file" id="fit-in" accept=".fit,.FIT" multiple></label>
+    </div>
+    <div class="install" id="install">Telepítés iPhone-ra: Safari → Megosztás gomb → <b>Főképernyőhöz adás</b>. A telepített app külön tárolja az adatokat, ezért előbb telepítsd, és utána tölts fel edzést.</div>
+    <nav class="tabs" role="tablist" aria-label="Nézetek">
+      <button role="tab" id="tab-week" aria-selected="true" aria-controls="week">Hét</button>
+      <button role="tab" id="tab-plan" aria-selected="false" aria-controls="plan">Terv</button>
+      <button role="tab" id="tab-summary" aria-selected="false" aria-controls="summary">Összesítés</button>
+      <button role="tab" id="tab-workouts" aria-selected="false" aria-controls="workouts">Edzések</button>
+      <button role="tab" id="tab-settings" aria-selected="false" aria-controls="settings">Beállítások</button>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+<div class="wrap">
+  <div class="msg" id="msg" role="status" hidden></div>
+  <div class="msg warn" id="backup-note" hidden>Az adatok csak ezen az eszközön vannak meg. <button type="button" class="link" id="backup-now">Mentés készítése</button></div>
+
+  <section id="week" role="tabpanel" aria-labelledby="tab-week">
+    <div class="weeknav">
+      <button type="button" id="prev" aria-label="Előző hét">‹</button>
+      <div><h2 id="week-title"></h2><p class="mute" id="week-sub"></p></div>
+      <button type="button" id="next" aria-label="Következő hét">›</button>
+      <button type="button" class="link" id="this-week">Aktuális hét</button>
+    </div>
+    <div class="kpis" id="week-kpis"></div>
+    <p class="hint" id="week-left"></p>
+    <ul class="days" id="days"></ul>
+    <div id="extras"></div>
+    <div class="scale"><span>A hét futásai az eredeti terv</span>
+      <button type="button" data-scale="0.5">50%-a</button><button type="button" data-scale="0.75">75%-a</button><button type="button" data-scale="1">100%-a</button>
+    </div>
+    <p class="hint">Egy nap módosításához koppints a napra. Az eredeti terv megmarad összehasonlításnak.</p>
+  </section>
+
+  <section id="plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+    <h2>Teljes terv</h2>
+    <p class="hint">Felül a tervezett, alul a tényleges km. Egy napra koppintva látszanak a részletek.</p>
+    <div class="legend" id="legend"></div>
+    <div class="scroll"><table class="plan-table" id="plan-table"></table></div>
+  </section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden>
+    <h2>Hogyan állok?</h2>
+    <div class="kpis" id="sum-kpis"></div>
+    <p class="hint" id="sum-orig"></p>
+    <div class="card">
+      <h3>Halmozott futókilométerek</h3>
+      <div class="legend"><span><i class="k-line plan"></i>Terv</span><span><i class="k-line act"></i>Tény</span></div>
+      <div class="fig" id="cum-chart"></div>
+    </div>
+    <div class="card">
+      <h3>Hosszú futások, km</h3>
+      <div class="legend"><span><i class="k-bar plan"></i>Terv</span><span><i class="k-bar act"></i>Tény</span></div>
+      <div class="fig" id="long-chart"></div>
+    </div>
+    <div class="card">
+      <h3>Futókilométerek és edzések hetente</h3>
+      <div class="scroll"><table id="week-table"></table></div>
+    </div>
+    <p class="race" id="race"></p>
+  </section>
+
+  <section id="workouts" role="tabpanel" aria-labelledby="tab-workouts" hidden>
+    <h2>Feltöltött edzések</h2>
+    <div class="card" id="wk-empty">
+      <p>Még nincs feltöltött edzés. A fenti gombbal több FIT-fájlt is kiválaszthatsz egyszerre, vagy húzd ide őket.</p>
+      <p class="hint">Strava weben (iPhone-on Safari → aA → Asztali webhely kérése): az aktivitás → ⋯ → <b>Export Original</b>.</p>
+    </div>
+    <ul class="wks" id="wk-list"></ul>
+  </section>
+
+  <section id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <h2>Beállítások</h2>
+    <div class="card">
+      <h3>Időpont</h3>
+      <div class="pair">
+        <label class="field">A terv kezdete (hétfő)<input type="date" id="start"></label>
+        <label class="field">A verseny napja (vasárnap)<input type="date" id="finish"></label>
+      </div>
+      <p class="hint">Bármelyiket módosítod, az egész terv vele mozdul.</p>
+    </div>
+    <div class="card">
+      <h3>Mentés</h3>
+      <p id="backup-info"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="backup">Mentés fájlba</button>
+        <label class="btn sec">Visszatöltés<input type="file" id="restore" accept=".json,application/json"></label>
+      </div>
+      <p class="hint">Az adatok csak ezen az eszközön, a böngészőben vannak. Másik eszközre a mentésfájllal viheted át őket. A visszatöltés lecseréli az ottani adatokat.</p>
+    </div>
+    <div class="card">
+      <h3>Mikor számít teljesítettnek?</h3>
+      <div class="pair three">
+        <label class="field">Részben, legalább %<input id="l-partial" type="number" inputmode="numeric" min="1" max="99"></label>
+        <label class="field">Teljesült, legalább %<input id="l-done" type="number" inputmode="numeric" min="2" max="100"></label>
+        <label class="field">Túlteljesítve, több mint %<input id="l-over" type="number" inputmode="numeric" min="100" max="300"></label>
+      </div>
+      <p class="err" id="l-err" hidden>A három érték növekvő legyen, a teljesítés legfeljebb 100%.</p>
+      <p class="hint">Ezek az app alapértékei, nem az edzésterv szerzőjéé.</p>
+    </div>
+    <div class="card">
+      <h3>A tervről</h3>
+      <p id="plan-about"></p>
+      <p><a id="plan-source" target="_blank" rel="noopener">Az eredeti terv a szerző oldalán</a></p>
+    </div>
+    <button type="button" class="link danger" id="wipe">Minden adat törlése erről az eszközről</button>
+  </section>
+</div>
+</main>
+
+<dialog id="day-dialog" aria-labelledby="dd-title">
+  <div class="dd">
+    <h2 id="dd-title"></h2>
+    <p id="dd-status"></p>
+    <ul class="plain" id="dd-actual"></ul>
+    <label class="check" id="dd-check-box"><input type="checkbox" id="dd-check"> Megvolt (FIT-fájl nélkül)</label>
+    <p class="mute" id="dd-orig"></p>
+    <div id="dd-edit">
+      <div class="pair">
+        <label class="field">Edzés<select id="dd-kind"><option value="run">Futás</option><option value="long">Hosszú futás</option><option value="cross">Keresztedzés</option><option value="rest">Pihenő</option><option value="race" hidden>Verseny</option></select></label>
+        <label class="field" id="dd-km-box">Táv, km<input id="dd-km" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="dd-save">Terv módosítása</button><button type="button" class="btn sec" id="dd-reset">Eredeti visszaállítása</button></div>
+    </div>
+    <button type="button" class="link" id="dd-close">Bezárás</button>
+  </div>
+</dialog>
+<div id="tip" role="tooltip" hidden></div>
+
+<footer class="band"><div class="wrap">Training Plan Tracker · minden a készüléken történik, a fájlok nem kerülnek fel sehova. Nem áll kapcsolatban Hal Higdonnal, és nem helyettesít edzői vagy orvosi tanácsot.</div></footer>
+<script type="module" src="/src/ui/main.ts"></script>
+</body>
+</html>
