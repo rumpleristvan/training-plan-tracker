@@ -206,6 +206,7 @@ function render(): void {
   result = compare(state, today);
   const plan = planOf(state), n = plan.weeks.length;
   $('plan-name').textContent = `${plan.author} – ${plan.name}`;
+  $('plan-intro').textContent = plan.about;
   const end = addDays(state.startDate, n * 7 - 1), before = daysBetween(today, state.startDate), left = daysBetween(today, end);
   $('where').textContent = `${n} hetes terv, ${fmtDateYear(state.startDate)} – ${fmtDateYear(end)} `
     + (before > 0 ? `· ${before} nap múlva kezdődik` : left > 0 ? `· ${weekIndexOf(state, today) + 1}. hét, ${left} nap a versenyig` : left === 0 ? '· ma van a verseny' : '· a terv véget ért');
